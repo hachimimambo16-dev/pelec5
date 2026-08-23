@@ -1,0 +1,7 @@
+@extends('layouts.app') 
+@section('content') 
+
+    <x-page-header pagetitle="Page 2" class="bg-primary"/> 
+
+    Your page2 Books codes here….. 
+ @endsection
