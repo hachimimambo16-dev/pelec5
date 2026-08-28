@@ -8,14 +8,16 @@ Route::get('/', function () {
 Route::get('/person', function () {
     return view('person');
 });
-Route::get('/page1/{artist}',function (string $artist){
-    return view('pages.page1',compact('artist'));
-})->name('p1');
+//Route::get('/page1/{artist}',function (string $artist){
+    //return view('pages.page1',compact('artist'));
+//})->name('p1');
+
 Route::get('/dashboard', function (){
     return view('pages.dashboard');
 });
-Route::get('/p1', function (){
-    return view('pages/page1-2');
+Route::get('/p1', function () { 
+    $artist = "Dixie and Joross";
+    return view('pages.page1', compact('artist'));
 });
 Route::get('/p2', function (){
     return view('pages.page2');
