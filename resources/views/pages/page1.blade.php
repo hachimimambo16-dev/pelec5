@@ -5,7 +5,7 @@
   
 <body>
     <div class= "mt-4 p-5 bg-secondary text-white rounded">
-      <h1>Artist: {{ $artist }}</h1>
+      <h1>Artist: Dixie & Joross</h1>
 
 
     </div>

@@ -397,13 +397,81 @@
     <script src="{{ asset('js/bootstrap.js') }}"></script>
     <script src="{{ asset('js/plugins/metisMenu/jquery.metisMenu.js') }}"></script>
     <script src="{{ asset('js/plugins/slimscroll/jquery.slimscroll.min.js') }}"></script>
-    
     <script src="{{ asset('https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js') }}"></script>
     <script src="{{ asset('https://js.pusher.com/8.2.0/pusher.min.js') }}"></script>
 
     <!-- Custom and plugin javascript -->
     <script src="{{ asset('js/inspinia.js') }}"></script>
     <script src="{{ asset('js/plugins/pace/pace.min.js') }}"></script>
+
+    <script>
+        (function () {
+            var pageWrapper = document.getElementById('page-wrapper');
+
+            document.querySelectorAll('#side-menu > li > a[href="#"]').forEach(function (toggle) {
+                toggle.addEventListener('click', function (event) {
+                    event.preventDefault();
+
+                    var menu = toggle.nextElementSibling;
+                    var isOpen = menu.classList.toggle('show');
+                    toggle.parentElement.classList.toggle('active', isOpen);
+                    toggle.setAttribute('aria-expanded', isOpen);
+                });
+            });
+
+            function loadPage(url, addToHistory) {
+                fetch(url, {
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                })
+                    .then(function (response) {
+                        if (!response.ok) {
+                            throw new Error('Page request failed');
+                        }
+                        return response.text();
+                    })
+                    .then(function (html) {
+                        var nextDocument = new DOMParser().parseFromString(html, 'text/html');
+                        var nextPageWrapper = nextDocument.getElementById('page-wrapper');
+
+                        if (!nextPageWrapper) {
+                            throw new Error('Page content was not found');
+                        }
+
+                        pageWrapper.innerHTML = nextPageWrapper.innerHTML;
+                        document.title = nextDocument.title;
+
+                        if (addToHistory) {
+                            window.history.pushState({}, '', url);
+                        }
+                    })
+                    .catch(function () {
+                        window.location.href = url;
+                    });
+            }
+
+            document.addEventListener('click', function (event) {
+                var link = event.target.closest('#side-menu a[href]');
+
+                if (!link || link.getAttribute('href') === '#' || link.target === '_blank') {
+                    return;
+                }
+
+                var url = new URL(link.href, window.location.origin);
+
+                if (url.origin !== window.location.origin) {
+                    return;
+                }
+
+                event.preventDefault();
+                loadPage(url.href, true);
+            });
+
+            window.addEventListener('popstate', function () {
+                loadPage(window.location.href, false);
+            });
+        })();
+    </script>
+
 
 </body>
 
